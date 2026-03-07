@@ -26,8 +26,8 @@ public class AdminGroupHealthCheck : IComponentHealthCheck
 
         try
         {
-            var me = await apiClient.GetMeAsync(cancellationToken);
-            var member = await apiClient.GetChatMemberAsync(options.AdminGroupId, me.Id, cancellationToken);
+            var me = await apiClient.GetMe(cancellationToken);
+            var member = await apiClient.GetChatMember(options.AdminGroupId, me.Id, cancellationToken);
 
             logger.LogInformation("Admin group bot membership: {Status}", member.Status);
 

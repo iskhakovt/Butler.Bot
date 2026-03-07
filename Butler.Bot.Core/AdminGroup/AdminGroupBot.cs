@@ -26,15 +26,15 @@ public class AdminGroupBot : GroupBotBase, IAdminGroupBot
                 InlineKeyboardButton.WithCallbackData(Options.AdminGroupMessages.ButtonDecline, "prejoin-decline")
             });
 
-        var message = await ApiClient.SendTextMessageAsync(
+        var message = await ApiClient.SendMessage(
             chatId: Options.AdminGroupId,
             text: text,
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             replyMarkup: markup,
             cancellationToken: cancellationToken);
 
-        Logger.LogInformation("Reported new join request to admin group: {ChatId}, userId: {UserId} messageId: {MessageId}", Options.AdminGroupId, user.Id, message.MessageId);
+        Logger.LogInformation("Reported new join request to admin group: {ChatId}, userId: {UserId} messageId: {MessageId}", Options.AdminGroupId, user.Id, message.Id);
         return message;
     }
 
@@ -48,7 +48,7 @@ public class AdminGroupBot : GroupBotBase, IAdminGroupBot
                 InlineKeyboardButton.WithCallbackData(buttonText, "prejoin-done")
             });
 
-        await ApiClient.EditMessageReplyMarkupAsync(
+        await ApiClient.EditMessageReplyMarkup(
             chatId: Options.AdminGroupId,
             messageId: messageId,
             replyMarkup: markup,
@@ -67,7 +67,7 @@ public class AdminGroupBot : GroupBotBase, IAdminGroupBot
                 InlineKeyboardButton.WithCallbackData(buttonText, "prejoin-done")
             });
 
-        await ApiClient.EditMessageReplyMarkupAsync(
+        await ApiClient.EditMessageReplyMarkup(
             chatId: Options.AdminGroupId,
             messageId: messageId,
             replyMarkup: markup,
@@ -90,11 +90,11 @@ public class AdminGroupBot : GroupBotBase, IAdminGroupBot
                 InlineKeyboardButton.WithCallbackData(Options.AdminGroupMessages.ButtonDelete, "postjoin-delete")
             });
 
-        await ApiClient.SendTextMessageAsync(
+        await ApiClient.SendMessage(
             chatId: Options.AdminGroupId,
             text: text,
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             replyMarkup: markup,
             cancellationToken: cancellationToken);
 
@@ -115,7 +115,7 @@ public class AdminGroupBot : GroupBotBase, IAdminGroupBot
                 }
             });
 
-        await ApiClient.EditMessageReplyMarkupAsync(
+        await ApiClient.EditMessageReplyMarkup(
             chatId: Options.AdminGroupId,
             messageId: messageId,
             replyMarkup: markup,
@@ -131,7 +131,7 @@ public class AdminGroupBot : GroupBotBase, IAdminGroupBot
                 InlineKeyboardButton.WithCallbackData(Options.AdminGroupMessages.ButtonDelete, "postjoin-delete")
             });
 
-        await ApiClient.EditMessageReplyMarkupAsync(
+        await ApiClient.EditMessageReplyMarkup(
             chatId: Options.AdminGroupId,
             messageId: messageId,
             replyMarkup: markup,
@@ -150,7 +150,7 @@ public class AdminGroupBot : GroupBotBase, IAdminGroupBot
                 InlineKeyboardButton.WithCallbackData(buttonText, "postjoin-deleted")
             });
 
-        await ApiClient.EditMessageReplyMarkupAsync(
+        await ApiClient.EditMessageReplyMarkup(
             chatId: Options.AdminGroupId,
             messageId: messageId,
             replyMarkup: markup,

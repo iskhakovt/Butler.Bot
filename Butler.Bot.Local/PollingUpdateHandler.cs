@@ -16,15 +16,15 @@ public class PollingUpdateHandler : Telegram.Bot.Polling.IUpdateHandler
         return updateService.HandleUpdateAsync(update, cancellationToken);
     }
 
-    public Task HandlePollingErrorAsync(ITelegramBotClient botClient, Exception exception, CancellationToken cancellationToken)
+    public Task HandleErrorAsync(ITelegramBotClient botClient, Exception exception, Telegram.Bot.Polling.HandleErrorSource source, CancellationToken cancellationToken)
     {
-        var ErrorMessage = exception switch
+        var errorMessage = exception switch
         {
             ApiRequestException apiRequestException => $"Telegram API Error:\n[{apiRequestException.ErrorCode}]\n{apiRequestException.Message}",
             _ => exception.ToString()
         };
 
-        logger.LogInformation("HandleError: {ErrorMessage}", ErrorMessage);
+        logger.LogInformation("HandleError ({Source}): {ErrorMessage}", source, errorMessage);
 
         return Task.CompletedTask;
     }

@@ -9,15 +9,15 @@ public class UserChatBot : GroupBotBase, IUserChatBot
 
     public async Task ShowBotVersionAsync(long userChatId, CancellationToken cancellationToken)
     {
-        var bot = await ApiClient.GetMeAsync(cancellationToken);
+        var bot = await ApiClient.GetMe(cancellationToken);
         var botName = bot.FirstName;
         var botVersion = ButlerVersion.GetCurrent();
 
-        await ApiClient.SendTextMessageAsync(
+        await ApiClient.SendMessage(
             chatId: userChatId,
             text: Options.UserChatMessages.ShowBotVersion.SafeFormat(botName, botVersion, Options.SiteUrl),
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             cancellationToken: cancellationToken);
 
         Logger.LogInformation("Showed bot version in private chat: {UserChatId}, botName: {BotName}, botVersion: {BotVersion}, siteUrl: {SiteUrl}", userChatId, botName, botVersion, Options.SiteUrl);
@@ -28,11 +28,11 @@ public class UserChatBot : GroupBotBase, IUserChatBot
         var markup = new InlineKeyboardMarkup(
                 InlineKeyboardButton.WithCallbackData(Options.UserChatMessages.ButtonApply, "register"));
 
-        await ApiClient.SendTextMessageAsync(
+        await ApiClient.SendMessage(
             chatId: userChatId,
             text: Options.UserChatMessages.SayHello.SafeFormat(Options.TargetGroupDisplayName),
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             replyMarkup: markup,
             cancellationToken: cancellationToken);
 
@@ -44,11 +44,11 @@ public class UserChatBot : GroupBotBase, IUserChatBot
         var markup = new InlineKeyboardMarkup(
             InlineKeyboardButton.WithCallbackData(Options.UserChatMessages.ButtonContinue, "register"));
 
-        await ApiClient.SendTextMessageAsync(
+        await ApiClient.SendMessage(
             chatId: userChatId,
             text: Options.UserChatMessages.SayConfused.SafeFormat(Options.TargetGroupDisplayName),
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             replyMarkup: markup,
             cancellationToken: cancellationToken);
 
@@ -57,11 +57,11 @@ public class UserChatBot : GroupBotBase, IUserChatBot
 
     public async Task AskForWhoisAsync(long userChatId, CancellationToken cancellationToken)
     {
-        await ApiClient.SendTextMessageAsync(
+        await ApiClient.SendMessage(
             chatId: userChatId,
             text: Options.UserChatMessages.AskForWhois.SafeFormat(Options.MinWoisLength),
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             cancellationToken: cancellationToken);
 
         Logger.LogInformation("Asked to provide whois in private chat: {UserChatId}", userChatId);
@@ -69,11 +69,11 @@ public class UserChatBot : GroupBotBase, IUserChatBot
 
     public async Task WarnWhoisValidationFailedAsync(long userChatId, string validationError, CancellationToken cancellationToken)
     {
-        await ApiClient.SendTextMessageAsync(
+        await ApiClient.SendMessage(
             chatId: userChatId,
             text: validationError,
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             cancellationToken: cancellationToken);
 
         Logger.LogInformation("Said whois is not valid in private chat: {UserChatId}", userChatId);
@@ -84,11 +84,11 @@ public class UserChatBot : GroupBotBase, IUserChatBot
         var markup = new InlineKeyboardMarkup(
                 InlineKeyboardButton.WithUrl(Options.TargetGroupDisplayName, Options.InvitationLink));
 
-        await ApiClient.SendTextMessageAsync(
+        await ApiClient.SendMessage(
             chatId: userChatId,
             text: Options.UserChatMessages.SayWhoisOkAndAskToRequestAccess,
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             replyMarkup: markup,
             cancellationToken: cancellationToken);
 
@@ -109,11 +109,11 @@ public class UserChatBot : GroupBotBase, IUserChatBot
                 }
             });
 
-        await ApiClient.SendTextMessageAsync(
+        await ApiClient.SendMessage(
             chatId: userChatId,
             text: Options.UserChatMessages.SayUsedToBeMember,
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             replyMarkup: markup,
             cancellationToken: cancellationToken);
 
@@ -125,11 +125,11 @@ public class UserChatBot : GroupBotBase, IUserChatBot
         var markup = new InlineKeyboardMarkup(
                 InlineKeyboardButton.WithUrl(Options.TargetGroupDisplayName, Options.InvitationLink));
 
-        await ApiClient.SendTextMessageAsync(
+        await ApiClient.SendMessage(
             chatId: userChatId,
             text: Options.UserChatMessages.SayAlreadyMember,
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             replyMarkup: markup,
             cancellationToken: cancellationToken);
 
@@ -138,11 +138,11 @@ public class UserChatBot : GroupBotBase, IUserChatBot
 
     public async Task SayBlockedAsync(long userChatId, CancellationToken cancellationToken)
     {
-        await ApiClient.SendTextMessageAsync(
+        await ApiClient.SendMessage(
             chatId: userChatId,
             text: Options.UserChatMessages.SayBlockedMember,
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             cancellationToken: cancellationToken);
 
         Logger.LogInformation("Said blocked in private chat: {UserChatId}", userChatId);
@@ -162,26 +162,26 @@ public class UserChatBot : GroupBotBase, IUserChatBot
                 }
             });
 
-        var message = await ApiClient.SendTextMessageAsync(
+        var message = await ApiClient.SendMessage(
             chatId: userChatId,
             text: Options.UserChatMessages.AskForForLeavingConfirmation.SafeFormat(Options.TargetGroupDisplayName),
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             replyMarkup: markup,
             cancellationToken: cancellationToken);
 
-        Logger.LogInformation("Showed leave request in private chat: {UserChatId}, MessageId: {MessageId}", userChatId, message.MessageId);
-        return message.MessageId;
+        Logger.LogInformation("Showed leave request in private chat: {UserChatId}, MessageId: {MessageId}", userChatId, message.Id);
+        return message.Id;
     }
 
     public async Task SayLeaveRequestCanceledAsync(long userChatId, int requestMessageId, CancellationToken cancellationToken)
     {
-        await ApiClient.EditMessageTextAsync(
+        await ApiClient.EditMessageText(
             chatId: userChatId,
             messageId: requestMessageId,
             text: Options.UserChatMessages.SayLeavingRequestCanceled.SafeFormat(Options.TargetGroupDisplayName),
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             cancellationToken: cancellationToken);
 
         Logger.LogInformation("Said leave request canceled in private chat: {UserChatId}, requestMessageId: {RequestMessageId}", userChatId, requestMessageId);
@@ -189,12 +189,12 @@ public class UserChatBot : GroupBotBase, IUserChatBot
  
     public async Task SayLeaveRequestFulfilledAsync(long userChatId, int requestMessageId, CancellationToken cancellationToken)
     {
-        await ApiClient.EditMessageTextAsync(
+        await ApiClient.EditMessageText(
             chatId: userChatId,
             messageId: requestMessageId,
             text: Options.UserChatMessages.SayUserLeft.SafeFormat(Options.TargetGroupDisplayName),
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             cancellationToken: cancellationToken);
 
         Logger.LogInformation("Said leave request fulfilled in private chat: {UserChatId}, requestMessageId: {RequestMessageId}", userChatId, requestMessageId);
@@ -207,11 +207,11 @@ public class UserChatBot : GroupBotBase, IUserChatBot
 
         try
         {
-            await ApiClient.SendTextMessageAsync(
+            await ApiClient.SendMessage(
                 chatId: userChatId,
                 text: Options.UserChatMessages.SayRequestApproved,
                 parseMode: ParseMode.Html,
-                disableWebPagePreview: true,
+                linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
                 replyMarkup: markup,
                 cancellationToken: cancellationToken);
 
@@ -231,11 +231,11 @@ public class UserChatBot : GroupBotBase, IUserChatBot
 
         try
         {
-            await ApiClient.SendTextMessageAsync(
+            await ApiClient.SendMessage(
                 chatId: userChatId,
                 text: Options.UserChatMessages.SayRequestDeclined,
                 parseMode: ParseMode.Html,
-                disableWebPagePreview: true,
+                linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
                 replyMarkup: markup,
                 cancellationToken: cancellationToken);
 
@@ -255,11 +255,11 @@ public class UserChatBot : GroupBotBase, IUserChatBot
 
         try
         {
-            await ApiClient.SendTextMessageAsync(
+            await ApiClient.SendMessage(
                 chatId: userChatId,
                 text: Options.UserChatMessages.SayUserDeleted,
                 parseMode: ParseMode.Html,
-                disableWebPagePreview: true,
+                linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
                 replyMarkup: markup,
                 cancellationToken: cancellationToken);
 
