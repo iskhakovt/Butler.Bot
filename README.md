@@ -1,8 +1,10 @@
 # Butler.Bot
-[![Latest release](https://img.shields.io/github/v/release/eseuruk/Butler.Bot?label=Latest%20Release)](https://github.com/eseuruk/Butler.Bot/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/iskhakovt/Butler.Bot?label=Latest%20Release)](https://github.com/iskhakovt/Butler.Bot/releases/latest)
 [![support chat](https://img.shields.io/badge/Support_Chat-Telegram-blue.svg)](https://t.me/GenericButlerBot)
-[![telegram lib](https://img.shields.io/badge/Telegram.Bot-v22.9.5-blue.svg)](https://github.com/TelegramBots/Telegram.Bot)
-[![bot api](https://img.shields.io/badge/Bot_API-9.5-blue.svg)](https://core.telegram.org/bots/api)
+[![telegram lib](https://img.shields.io/badge/Telegram.Bot-v22.10.5-blue.svg)](https://github.com/TelegramBots/Telegram.Bot)
+[![bot api](https://img.shields.io/badge/Bot_API-10.5-blue.svg)](https://core.telegram.org/bots/api)
+
+> This is a maintained fork of [eseuruk/Butler.Bot](https://github.com/eseuruk/Butler.Bot), which has been inactive since March 2024. It carries the .NET 10 migration and optional AWS Secrets Manager configuration (upstream [#4](https://github.com/eseuruk/Butler.Bot/pull/4) and [#3](https://github.com/eseuruk/Butler.Bot/pull/3)), because the Lambda `dotnet8` runtime was deprecated on 2026-11-10. Releases are cut here.
 
 Welcome to **Butler.Bot**, generic bot which is built to help people joining private groups describing themselves with #whois messages.
 

@@ -29,7 +29,7 @@ All other parameters might default
 
 Goto AWS Console for Lambda in selected region and create new Lambda function.
 
-Select .Net 6 Runtime and create the new role with enough permissions to call DynamoDB (Simple microservice template is enough. Feel free to select it.)
+Select the .NET 10 runtime (`dotnet10`) and create the new role with enough permissions to call DynamoDB (Simple microservice template is enough. Feel free to select it.)
 
 ![AWS.Lambda.Create](Images/AWS.Lambda.Create.png)
 
@@ -58,11 +58,13 @@ Butler settings:
 
 Please check [Configuration.md](Configuration.md) for the full list of supported parameters.
 
+To keep the two tokens out of the function configuration, put them in AWS Secrets Manager instead and set only **AWS__SecretArn**. See [AWS Secrets Manager](Configuration.md#aws-secrets-manager).
+
 ![AWS.Lambda.EnvVars](Images/AWS.Lambda.EnvVars.png)
 
 ## 7. Update Lambda Handler
 
-Goto Lambda>Code>Runtime settings and change handler to "Buttler.Bot.AWS"
+Goto Lambda>Code>Runtime settings and change handler to "Butler.Bot.AWS"
 
 ![AWS.Lambda.RuntimeSettings](Images/AWS.Lambda.RuntimeSettings.png)
 
@@ -70,7 +72,7 @@ Goto Lambda>Code>Runtime settings and change handler to "Buttler.Bot.AWS"
 
 ## 8. Deploy Lambda Code
 
-Goto Lambda>Code and deploy **Buttler.Bot.AWS.zip** manually
+Goto Lambda>Code and deploy **Butler.Bot.AWS.zip** manually
 
 ![AWS.Lambda.Deploy](Images/AWS.Lambda.Deploy.png)
 

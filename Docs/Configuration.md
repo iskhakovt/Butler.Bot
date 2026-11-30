@@ -72,6 +72,25 @@ For the list of all messages please see:
 * TargetGroupMessages.cs - for target group
 * AdminGroupMessages.cs - for admin group
 
+## AWS Secrets Manager
+
+**Butler.Bot.AWS** can read part of its configuration from one AWS Secrets Manager secret at startup. Set **AWS:SecretArn** (environment variable **AWS__SecretArn**) to the secret's ARN or name. Without it, nothing is fetched.
+
+The secret holds a JSON object, read the same way as appsettings.json. Keys are either flat with `:` as the separator or nested:
+
+```json
+{
+  "TelegramApi:BotToken": "<BOT-TOKEN>",
+  "TelegramApi:SecretToken": "<SECRET-TOKEN>"
+}
+```
+
+* Keys use `:`, not `__`. Only environment variables translate `__`; a `TelegramApi__BotToken` key in the secret is ignored.
+* The secret is added after appsettings.json and environment variables, so its values win. Remove the plaintext environment variables once the secret is in place.
+* The Lambda role needs `secretsmanager:GetSecretValue` on the secret. A secret encrypted with a customer managed KMS key also needs `kms:Decrypt` on that key; the default `aws/secretsmanager` key needs nothing extra.
+* The secret is read once per cold start. After rotating the bot token, force new execution environments (for example by changing any environment variable). After rotating the secret token, also install the webhook again (**/install**) so Telegram sends the new one.
+* If the secret cannot be read or is not a JSON object, startup fails, so the bot never runs on placeholder values.
+
 ## Environment variables
 
 There is an option to define bot configuration using [environment vatiables](https://learn.microsoft.com/en-us/dotnet/core/extensions/configuration-providers#environment-variable-configuration-provider).
