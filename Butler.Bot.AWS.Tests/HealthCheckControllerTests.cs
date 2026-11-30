@@ -15,7 +15,7 @@ public class HealthCheckControllerTests : IClassFixture<ButlerApplicationFactory
     public async Task HealthCheckController_CheckHealth_All()
     {
         // Arrange
-        var client = factory.CreateClient();
+        var client = CreateAdminClient();
 
         // Act
         var result = await client.GetAsync("/health");
@@ -33,7 +33,7 @@ public class HealthCheckControllerTests : IClassFixture<ButlerApplicationFactory
     public async Task HealthCheckController_CheckHealth_Component()
     {
         // Arrange
-        var client = factory.CreateClient();
+        var client = CreateAdminClient();
 
         // Act
         var result = await client.GetAsync("/health?componentFilter=Component1");
@@ -45,5 +45,33 @@ public class HealthCheckControllerTests : IClassFixture<ButlerApplicationFactory
 
         report.Status.Should().Be(HealthStatus.Healthy);
         report.Entries.Count.Should().Be(1);
+    }
+
+    [Fact]
+    public async Task HealthCheckController_WithoutSecretToken_IsForbidden()
+    {
+        var client = factory.CreateClient();
+
+        var result = await client.GetAsync("/health");
+
+        result.StatusCode.Should().Be(HttpStatusCode.Forbidden);
+    }
+
+    [Fact]
+    public async Task HealthCheckController_WithWrongSecretToken_IsForbidden()
+    {
+        var client = factory.CreateClient();
+        client.DefaultRequestHeaders.Add("X-Telegram-Bot-Api-Secret-Token", "WRONG_TOKEN");
+
+        var result = await client.GetAsync("/health");
+
+        result.StatusCode.Should().Be(HttpStatusCode.Forbidden);
+    }
+
+    private HttpClient CreateAdminClient()
+    {
+        var client = factory.CreateClient();
+        client.DefaultRequestHeaders.Add("X-Telegram-Bot-Api-Secret-Token", factory.TelegramApiOptions.SecretToken);
+        return client;
     }
 }

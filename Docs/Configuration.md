@@ -18,7 +18,7 @@ Section contains parameters required for [Telegram.Bot library](https://github.c
 ```
 
 * **BotToken** (string) - Token provided by [@botfather](https://t.me/botfather) during bot registration.
-* **SecretToken** (string) - Token generated during webhook registration via [setWebhook](https://core.telegram.org/bots/api#setwebhook). Also required, as the `X-Telegram-Bot-Api-Secret-Token` header, to call **/install** and **/uninstall**.
+* **SecretToken** (string) - Token generated during webhook registration via [setWebhook](https://core.telegram.org/bots/api#setwebhook). Also required, as the `X-Telegram-Bot-Api-Secret-Token` header, to call **/install**, **/uninstall** and **/health**.
 * **SecretTokenValidation** (bool) - Flag to switch on / off secret token validation during update processing.
 
 ## Butler

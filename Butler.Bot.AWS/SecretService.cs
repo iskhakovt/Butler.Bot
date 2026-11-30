@@ -33,9 +33,10 @@ public class SecretService
         }
     }
 
-    // Install and uninstall decide where Telegram delivers updates, so they always
-    // need the secret token: also when webhook validation is off, and never when no
-    // token is configured.
+    // Everything on the public function URL besides the webhook: install and uninstall
+    // decide where Telegram delivers updates, and each health check makes Telegram and
+    // DynamoDB calls. They always need the secret token: also when webhook validation
+    // is off, and never when no token is configured.
     public bool ValidateAdminToken(string? token)
     {
         if (Matches(token))
@@ -43,7 +44,7 @@ public class SecretService
             return true;
         }
 
-        logger.LogCritical("Install request refused: secret token missing or invalid");
+        logger.LogCritical("Admin request refused: secret token missing or invalid");
         return false;
     }
 

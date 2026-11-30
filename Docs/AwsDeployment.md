@@ -84,13 +84,17 @@ Install bot components with a POST to **/install** that carries the secret token
 curl -X POST -H "X-Telegram-Bot-Api-Secret-Token: <SECRET-TOKEN>" https://<function-url>/install
 ```
 
-**/install** and **/uninstall** answer only POST, and only with the token, even when SecretTokenValidation is off. They change where Telegram delivers updates, and the function URL is public. If you want to install components manually please see scripts in Commands folder.
+**/install** and **/uninstall** answer only POST. They, and **/health**, answer only with the token, even when SecretTokenValidation is off: the function URL is public. If you want to install components manually please see scripts in Commands folder.
 
 ![AWS.Lambda.Install](Images/AWS.Lambda.Install.png)
 
 
 ## 10. All done
 
-Your bot backend is ready to work. Go to **/health** url and check the status. It should be healthy in all rows.
+Your bot backend is ready to work. Check **/health**, with the same token header; it should be healthy in all rows:
+
+```
+curl -H "X-Telegram-Bot-Api-Secret-Token: <SECRET-TOKEN>" https://<function-url>/health
+```
 
 ![AWS.Lambda.Health](Images/AWS.Lambda.Health.png)
