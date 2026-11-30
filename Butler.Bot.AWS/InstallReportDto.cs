@@ -10,7 +10,7 @@ public class InstallReportDto
     public InstallStatus Status { get; set; } = InstallStatus.Fail;
 
     [JsonPropertyName("Entries")]
-    public Dictionary<string, Entry> Entries { get; } = new Dictionary<string, Entry>();
+    public Dictionary<string, Entry> Entries { get; init; } = new Dictionary<string, Entry>();
 
     public class Entry
     {

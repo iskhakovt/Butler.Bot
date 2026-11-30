@@ -78,7 +78,7 @@ public class TargetGroupBot : GroupBotBase, ITargetGroupBot
     public async Task DeleteUserAsync(long userId, CancellationToken cancellationToken)
     {
         // Per API documentation this call is enough to remove user from the chat but not block
-        await ApiClient.UnbanChatMember(Options.TargetGroupId, userId, null, cancellationToken);
+        await ApiClient.UnbanChatMember(Options.TargetGroupId, userId, onlyIfBanned: false, cancellationToken: cancellationToken);
 
         // Get the user status after removing to log it for investigations
         var user = await ApiClient.GetChatMember(Options.TargetGroupId, userId, cancellationToken);

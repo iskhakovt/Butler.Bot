@@ -48,7 +48,7 @@ public class RegisterQueryHandler : IUpdateHandler
     {
         logger.LogInformation("Registration request in private chat: {ChatId}, userId: {UserId}, forceDeleteOldWhois: {ForceDeleteOldWhois}", chatId, userId, forceDeleteOldWhois);
 
-        var chatMember = await targetGroupBot.GetChatMember(userId, cancellationToken);
+        var chatMember = await targetGroupBot.GetChatMemberAsync(userId, cancellationToken);
 
         if (chatMember.Status.IsAlreadyMember())
         {

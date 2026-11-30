@@ -49,7 +49,7 @@ public class LeaveQueryHandler : IUpdateHandler
         logger.LogInformation("Leave request confirmed in private chat: {ChatId}, userId: {UserId}", chatId, user.Id);
 
         var joinRequest = await userRepository.FindJoinRequestAsync(user.Id, cancellationToken);
-        var chatMember = await targetGroupBot.GetChatMember(user.Id, cancellationToken);
+        var chatMember = await targetGroupBot.GetChatMemberAsync(user.Id, cancellationToken);
 
         if ( joinRequest is not null)
         {

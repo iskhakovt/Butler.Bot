@@ -64,7 +64,7 @@ public class PollingHostedService : BackgroundService
         var receiverOptions = new ReceiverOptions()
         {
             AllowedUpdates = Array.Empty<UpdateType>(),
-            ThrowPendingUpdates = true,
+            DropPendingUpdates = true,
         };
 
         var me = await botClient.GetMe(stoppingToken);

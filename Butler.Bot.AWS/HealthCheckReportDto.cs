@@ -10,7 +10,7 @@ public class HealthCheckReportDto
     public HealthStatus Status { get; set; } = HealthStatus.Unhealthy;
 
     [JsonPropertyName("Entries")]
-    public Dictionary<string, Entry> Entries { get; } = new Dictionary<string, Entry>();
+    public Dictionary<string, Entry> Entries { get; init; } = new Dictionary<string, Entry>();
 
     public class Entry
     {

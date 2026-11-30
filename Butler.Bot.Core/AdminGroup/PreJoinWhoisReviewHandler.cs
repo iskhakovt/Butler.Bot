@@ -58,7 +58,7 @@ public class PreJoinWhoisReviewHandler : IUpdateHandler
     {
         logger.LogInformation("Whois approve request in admin group: {AdminGroup}, admin: {AdminId}, userID: {UserId}", options.AdminGroupId, admin.Id, inlineState.UserId);
 
-        var chatMember = await targetGroupBot.GetChatMember(inlineState.UserId, cancellationToken);
+        var chatMember = await targetGroupBot.GetChatMemberAsync(inlineState.UserId, cancellationToken);
         if (!CanBeAddedToChat(chatMember.Status)) return;
 
         var originalRequest = await userRepository.FindJoinRequestAsync(inlineState.UserId, cancellationToken);
@@ -78,7 +78,7 @@ public class PreJoinWhoisReviewHandler : IUpdateHandler
     {
         logger.LogInformation("Whois decline request in admin group: {AdminGroup}, admin: {AdminId}, userID: {UserId}", options.AdminGroupId, admin.Id, inlineState.UserId);
 
-        var chatMember = await targetGroupBot.GetChatMember(inlineState.UserId, cancellationToken);
+        var chatMember = await targetGroupBot.GetChatMemberAsync(inlineState.UserId, cancellationToken);
         if (!CanBeAddedToChat(chatMember.Status)) return;
 
         var originalRequest = await userRepository.FindJoinRequestAsync(inlineState.UserId, cancellationToken);

@@ -106,7 +106,7 @@ public class PostJoinWhoisReviewHandler : IUpdateHandler
     private async Task<(JoinRequest?, User?)> DecideWhatToDeleteAsync(PostJoinInlineState inlineState, CancellationToken cancellationToken)
     {
         var joinRequest = await userRepository.FindJoinRequestAsync(inlineState.UserId, cancellationToken);
-        var chatMember = await targetGroupBot.GetChatMember(inlineState.UserId, cancellationToken);
+        var chatMember = await targetGroupBot.GetChatMemberAsync(inlineState.UserId, cancellationToken);
 
         string caseDescription, decision;
 
