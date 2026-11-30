@@ -21,24 +21,24 @@ public class RegisterQueryHandler : IUpdateHandler
     public async Task<bool> TryHandleUpdateAsync(Update update, CancellationToken cancellationToken)
     {
         // Only handle callback queries from live messages
-        if (update.CallbackQuery == null || update.CallbackQuery.Message == null || update.CallbackQuery.From == null) return false;
+        if (update.CallbackQuery is not { Message: Message message, From: { } from }) return false;
 
         // Only accept callback from private chat
-        if (update.CallbackQuery.Message.Chat.Type != ChatType.Private) return false;
+        if (message.Chat.Type != ChatType.Private) return false;
 
         // Only handle register requests
-        if (update.CallbackQuery.Data == null || !update.CallbackQuery.Data.StartsWith("register")) return false;
+        if (update.CallbackQuery.Data is not { } data || !data.StartsWith("register")) return false;
 
         await userChatBot.StopQuerySpinnerAsync(update.CallbackQuery.Id, cancellationToken);
 
-        switch(update.CallbackQuery.Data)
+        switch(data)
         {
             case "register":
-                await DoHandleRegisterAsync(update.CallbackQuery.Message.Chat.Id, update.CallbackQuery.From.Id, false, cancellationToken);
+                await DoHandleRegisterAsync(message.Chat.Id, from.Id, false, cancellationToken);
                 return true;
 
             case "register-delete":
-                await DoHandleRegisterAsync(update.CallbackQuery.Message.Chat.Id, update.CallbackQuery.From.Id, true, cancellationToken);
+                await DoHandleRegisterAsync(message.Chat.Id, from.Id, true, cancellationToken);
                 return true;
         }
         return false;

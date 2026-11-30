@@ -1,10 +1,10 @@
 name: Draft Release
-run-name: Draft Release ${{ inputs.varsion }} 
+run-name: Draft Release ${{ inputs.version }} 
    
 on:
   workflow_dispatch:
     inputs:
-      varsion:
+      version:
         description: 'Version in X.X.X format'
         required: true
         type: string
@@ -17,28 +17,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
     
       - name: Setup .NET
-        uses: actions/setup-dotnet@v3
+        uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
 
       - name: Setup Amazon.Lambda.Tools
-        run: dotnet tool install -g Amazon.Lambda.Tools
+        run: dotnet tool install -g Amazon.Lambda.Tools --version 7.0.0
 
       - name: Restore Dependencies
         run: dotnet restore
 
+      - name: Test
+        run: dotnet test --no-restore
+
       - name: Build Lambda Package 
         working-directory: ./Butler.Bot.AWS
-        run: dotnet lambda package bin/Package/Butler.Bot.AWS.${{ inputs.varsion }}.zip /p:Version=${{ inputs.varsion }}
+        run: dotnet lambda package bin/Package/Butler.Bot.AWS.${{ inputs.version }}.zip /p:Version=${{ inputs.version }}
 
       - name: Create Draft Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
-          files: Butler.Bot.AWS/bin/Package/Butler.Bot.AWS.${{ inputs.varsion }}.zip
-          tag_name: v${{ inputs.varsion }} 
+          files: Butler.Bot.AWS/bin/Package/Butler.Bot.AWS.${{ inputs.version }}.zip
+          tag_name: v${{ inputs.version }} 
           draft: true
 
 

@@ -6,16 +6,25 @@ namespace Butler.Bot.AWS;
 public class InstallController : ControllerBase
 {
     private readonly IInstallService installService;
+    private readonly SecretService secretService;
 
-    public InstallController(IInstallService installService)
+    public InstallController(IInstallService installService, SecretService secretService)
     {
         this.installService = installService;
+        this.secretService = secretService;
     }
 
-    [HttpGet, HttpPost]
+    // The webhook URL is built from the request's Host header, which the function URL
+    // passes through from the caller, so only the token holder may install.
+    [HttpPost]
     [Route("/install")]
-    public async Task<InstallReportDto> InstallAsync(string? componentFilter, CancellationToken cancellationToken)
+    public async Task<ActionResult<InstallReportDto>> InstallAsync(string? componentFilter, [FromHeader(Name = "X-Telegram-Bot-Api-Secret-Token")] string? secretToken, CancellationToken cancellationToken)
     {
+        if (!secretService.ValidateAdminToken(secretToken))
+        {
+            return StatusCode(StatusCodes.Status403Forbidden);
+        }
+
         var context = ExecutionContextBuilder.CreateContext(Request);
         var filter = new ComponentFilter(componentFilter);
 
@@ -24,10 +33,15 @@ public class InstallController : ControllerBase
         return CreateResponse(report);
     }
 
-    [HttpGet, HttpPost]
+    [HttpPost]
     [Route("/uninstall")]
-    public async Task<InstallReportDto> UninstallAsync(string? componentFilter, CancellationToken cancellationToken)
+    public async Task<ActionResult<InstallReportDto>> UninstallAsync(string? componentFilter, [FromHeader(Name = "X-Telegram-Bot-Api-Secret-Token")] string? secretToken, CancellationToken cancellationToken)
     {
+        if (!secretService.ValidateAdminToken(secretToken))
+        {
+            return StatusCode(StatusCodes.Status403Forbidden);
+        }
+
         var context = ExecutionContextBuilder.CreateContext(Request);
         var filter = new ComponentFilter(componentFilter);
 

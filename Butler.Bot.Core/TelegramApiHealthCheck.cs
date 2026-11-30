@@ -17,7 +17,7 @@ public class TelegramApiHealthCheck : IComponentHealthCheck
     {
         try
         {
-            var me = await botClient.GetMeAsync(cancellationToken);
+            var me = await botClient.GetMe(cancellationToken);
 
             logger.LogInformation("Bot information: {Username}, id: {Id}, canJoinGroups: {CanJoinGroups}, canReadAllGroupMessages: {CanReadAllGroupMessages}", me.Username, me.Id, me.CanJoinGroups, me.CanReadAllGroupMessages);
             return HealthCheckResult.Healthy($"Bot name: {me.Username}");

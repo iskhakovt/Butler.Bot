@@ -11,7 +11,7 @@ public class ButlerApplicationFactory : WebApplicationFactory<Program>
     {
         ClientOptions.AllowAutoRedirect = false;
 
-        TelegramApiOptions.BotToken = "TEST_BOT_TOKEN";
+        TelegramApiOptions.BotToken = "123456:TEST_BOT_TOKEN";
         TelegramApiOptions.SecretToken = "TEST_SECRET_TOCKEN";
         TelegramApiOptions.SecretTokenValidation = true;
     }

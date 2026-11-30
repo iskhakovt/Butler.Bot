@@ -12,7 +12,7 @@ public class TargetGroupBot : GroupBotBase, ITargetGroupBot
 
     public async Task<ChatMember> GetChatMemberAsync(long userId, CancellationToken cancellationToken)
     {
-        var member = await ApiClient.GetChatMemberAsync(Options.TargetGroupId, userId, cancellationToken);
+        var member = await ApiClient.GetChatMember(Options.TargetGroupId, userId, cancellationToken);
 
         Logger.LogInformation("Get group membership. target group: {ChatId} user: {UserId} status: {Status}, retUser: {RetUserId}", Options.TargetGroupId, userId, member.Status, member.User.Id);
         return member;
@@ -36,14 +36,14 @@ public class TargetGroupBot : GroupBotBase, ITargetGroupBot
     {
         var userMention = mentionStrategy.GetUserMention(user);
 
-        var message = await ApiClient.SendTextMessageAsync(
+        var message = await ApiClient.SendMessage(
             chatId: Options.TargetGroupId,
             text: Options.TargetGroupMessages.SayHelloToNewMember.SafeFormat(userMention, whois),
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             cancellationToken: cancellationToken);
 
-        Logger.LogInformation("Said hello to the new member in target group: {ChatId}, user: {UserId}, meesageId: {MessageId}", Options.TargetGroupId, user.Id, message.MessageId);
+        Logger.LogInformation("Said hello to the new member in target group: {ChatId}, user: {UserId}, meesageId: {MessageId}", Options.TargetGroupId, user.Id, message.Id);
         return message;
     }
 
@@ -51,11 +51,11 @@ public class TargetGroupBot : GroupBotBase, ITargetGroupBot
     {
         var userMention = mentionStrategy.GetUserMention(user);
 
-        await ApiClient.SendTextMessageAsync(
+        await ApiClient.SendMessage(
             chatId: Options.TargetGroupId,
             text: Options.TargetGroupMessages.SayHelloToUnknownNewMember.SafeFormat(userMention),
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             cancellationToken: cancellationToken);
 
         Logger.LogInformation("Said hello to unknown new member in target group: {ChatId}, userId: {UserId}", Options.TargetGroupId, user.Id);
@@ -65,11 +65,11 @@ public class TargetGroupBot : GroupBotBase, ITargetGroupBot
     {
         var userMention = mentionStrategy.GetUserMention(user);
 
-        await ApiClient.SendTextMessageAsync(
+        await ApiClient.SendMessage(
             chatId: Options.TargetGroupId,
             text: Options.TargetGroupMessages.SayHelloAgain.SafeFormat(userMention),
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             cancellationToken: cancellationToken);
 
         Logger.LogInformation("Said hello again in target group: {ChatId}, userId: {UserId}", Options.TargetGroupId, user.Id);
@@ -78,10 +78,10 @@ public class TargetGroupBot : GroupBotBase, ITargetGroupBot
     public async Task DeleteUserAsync(long userId, CancellationToken cancellationToken)
     {
         // Per API documentation this call is enough to remove user from the chat but not block
-        await ApiClient.UnbanChatMemberAsync(Options.TargetGroupId, userId, null, cancellationToken);
+        await ApiClient.UnbanChatMember(Options.TargetGroupId, userId, onlyIfBanned: false, cancellationToken: cancellationToken);
 
         // Get the user status after removing to log it for investigations
-        var user = await ApiClient.GetChatMemberAsync(Options.TargetGroupId, userId, cancellationToken);
+        var user = await ApiClient.GetChatMember(Options.TargetGroupId, userId, cancellationToken);
 
         Logger.LogInformation("User deleted from target group: {ChatId} user: {UserId} currentStatus: {userStatus}", Options.TargetGroupId, userId, user.Status);
     }
@@ -90,7 +90,7 @@ public class TargetGroupBot : GroupBotBase, ITargetGroupBot
     {
         try
         {
-            await ApiClient.DeleteMessageAsync(Options.TargetGroupId, messageId);
+            await ApiClient.DeleteMessage(Options.TargetGroupId, messageId);
             Logger.LogInformation("Message is deleted from target group: {ChatId} messageId: {MessageId}", Options.TargetGroupId, messageId);
         }
         catch (ApiRequestException ex)
@@ -104,11 +104,11 @@ public class TargetGroupBot : GroupBotBase, ITargetGroupBot
     {
         var userMention = mentionStrategy.GetUserMention(user);
 
-        await ApiClient.SendTextMessageAsync(
+        await ApiClient.SendMessage(
             chatId: Options.TargetGroupId,
             text: Options.TargetGroupMessages.SayLeavingToChangeWhois.SafeFormat(userMention),
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             cancellationToken: cancellationToken);
 
         Logger.LogInformation("Said user is leaving target group to change whois. group: {ChatId}, userId: {UserId}", Options.TargetGroupId, user.Id);
@@ -118,11 +118,11 @@ public class TargetGroupBot : GroupBotBase, ITargetGroupBot
     {
         var userMention = mentionStrategy.GetUserMention(user);
 
-        await ApiClient.SendTextMessageAsync(
+        await ApiClient.SendMessage(
             chatId: Options.TargetGroupId,
             text: Options.TargetGroupMessages.SayLeaving.SafeFormat(userMention),
             parseMode: ParseMode.Html,
-            disableWebPagePreview: true,
+            linkPreviewOptions: new LinkPreviewOptions { IsDisabled = true },
             cancellationToken: cancellationToken);
 
         Logger.LogInformation("Said user is leaving target group. group: {ChatId}, userId: {UserId}", Options.TargetGroupId, user.Id);

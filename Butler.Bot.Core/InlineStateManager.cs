@@ -29,7 +29,7 @@ public class InlineStateManager : IInlineStateManager
     public T GetStateFromMessage<T>(Message message)
     {
         var encodedState = GetStateLinkFromMessage(message);
-        logger.LogInformation("Inline state loaded from the messege: {Id} state: {State}", message.MessageId, encodedState);
+        logger.LogInformation("Inline state loaded from the messege: {Id} state: {State}", message.Id, encodedState);
 
         var serializedState = Base64Decode(encodedState);
         return DeserializeState<T>(serializedState);
@@ -59,14 +59,14 @@ public class InlineStateManager : IInlineStateManager
 
     private string SerializeState<T>(T state)
     {
-        return JsonConvert.SerializeObject(state);
+        return JsonSerializer.Serialize(state);
     }
 
     private T DeserializeState<T>(string serializedState)
     {
         try
         {
-            var desiarized = JsonConvert.DeserializeObject<T>(serializedState);
+            var desiarized = JsonSerializer.Deserialize<T>(serializedState);
             if (desiarized == null)
             {
                 throw new InlineStateException($"Error deserializing state: {serializedState}");

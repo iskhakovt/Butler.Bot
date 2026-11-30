@@ -28,24 +28,24 @@ public class PreJoinWhoisReviewHandler : IUpdateHandler
     public async Task<bool> TryHandleUpdateAsync(Update update, CancellationToken cancellationToken)
     {
         // Only handle callback queries from live messages
-        if (update.CallbackQuery == null || update.CallbackQuery.Message == null) return false;
+        if (update.CallbackQuery?.Message is not Message message) return false;
 
         // Only handle requests from admin group
-        if (update.CallbackQuery.Message.Chat.Id != options.AdminGroupId) return false;
+        if (message.Chat.Id != options.AdminGroupId) return false;
 
         // Only prejoin review requests
-        if (update.CallbackQuery.Data == null || !update.CallbackQuery.Data.StartsWith("prejoin-")) return false;
+        if (update.CallbackQuery.Data is not { } data || !data.StartsWith("prejoin-")) return false;
 
         await adminGroupBot.StopQuerySpinnerAsync(update.CallbackQuery.Id, cancellationToken);
-        var inlineState = inlineStateManager.GetStateFromMessage<PreJoinInlineState>(update.CallbackQuery.Message);
+        var inlineState = inlineStateManager.GetStateFromMessage<PreJoinInlineState>(message);
 
-        switch (update.CallbackQuery.Data)
+        switch (data)
         {
         case "prejoin-approve":
-            await DoHandlePreJoinApproveAsync(update.CallbackQuery.From, inlineState, update.CallbackQuery.Message.MessageId, cancellationToken);
+            await DoHandlePreJoinApproveAsync(update.CallbackQuery.From, inlineState, message.Id, cancellationToken);
             return true;
         case "prejoin-decline":
-            await DoHandlePreJoinDeclineAsync(update.CallbackQuery.From, inlineState, update.CallbackQuery.Message.MessageId, cancellationToken);
+            await DoHandlePreJoinDeclineAsync(update.CallbackQuery.From, inlineState, message.Id, cancellationToken);
             return true;
         case "prejoin-done":
             return true;

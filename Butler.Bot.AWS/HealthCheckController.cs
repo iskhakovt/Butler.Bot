@@ -6,16 +6,23 @@ namespace Butler.Bot.AWS;
 public class HealthCheckController : ControllerBase
 {
     private readonly IHealthCheckService healthCheckService;
+    private readonly SecretService secretService;
 
-    public HealthCheckController(IHealthCheckService healthCheckService)
+    public HealthCheckController(IHealthCheckService healthCheckService, SecretService secretService)
     {
         this.healthCheckService = healthCheckService;
+        this.secretService = secretService;
     }
 
     [HttpGet]
     [Route("/health")]
-    public async Task<HealthCheckReportDto> CheckHealthAsync(string? componentFilter, CancellationToken cancellationToken)
+    public async Task<ActionResult<HealthCheckReportDto>> CheckHealthAsync(string? componentFilter, [FromHeader(Name = "X-Telegram-Bot-Api-Secret-Token")] string? secretToken, CancellationToken cancellationToken)
     {
+        if (!secretService.ValidateAdminToken(secretToken))
+        {
+            return StatusCode(StatusCodes.Status403Forbidden);
+        }
+
         var context = ExecutionContextBuilder.CreateContext(Request);
         var fileter = new ComponentFilter(componentFilter);
 

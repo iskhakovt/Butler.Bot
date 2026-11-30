@@ -2,23 +2,23 @@
 
 public class InstallReportDto
 {
-    [JsonProperty("ButlerVersion")]
+    [JsonPropertyName("ButlerVersion")]
     public Version ButlerVersion { get; set; } = new Version();
 
-    [JsonProperty("Status")]
-    [JsonConverter(typeof(StringEnumConverter))]
+    [JsonPropertyName("Status")]
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public InstallStatus Status { get; set; } = InstallStatus.Fail;
 
-    [JsonProperty("Entries")]
-    public Dictionary<string, Entry> Entries { get; } = new Dictionary<string, Entry>();
+    [JsonPropertyName("Entries")]
+    public Dictionary<string, Entry> Entries { get; init; } = new Dictionary<string, Entry>();
 
     public class Entry
     {
-        [JsonProperty("Status")]
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonPropertyName("Status")]
+        [JsonConverter(typeof(JsonStringEnumConverter))]
         public InstallStatus Status { get; set; } = InstallStatus.Fail;
 
-        [JsonProperty("Description")]
+        [JsonPropertyName("Description")]
         public string Description { get; set; } = string.Empty;
     }
 }

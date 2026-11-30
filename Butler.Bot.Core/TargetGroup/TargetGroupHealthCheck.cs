@@ -19,8 +19,8 @@ public class TargetGroupHealthCheck : IComponentHealthCheck
     {
         try
         {
-            var me = await apiClient.GetMeAsync(cancellationToken);
-            var member = await apiClient.GetChatMemberAsync(options.TargetGroupId, me.Id, cancellationToken);
+            var me = await apiClient.GetMe(cancellationToken);
+            var member = await apiClient.GetChatMember(options.TargetGroupId, me.Id, cancellationToken);
 
             logger.LogInformation("Target group bot membership: {Status}", member.Status);
 

@@ -1,8 +1,10 @@
 # Butler.Bot
-[![Latest release](https://img.shields.io/github/v/release/eseuruk/Butler.Bot?label=Latest%20Release)](https://github.com/eseuruk/Butler.Bot/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/iskhakovt/Butler.Bot?label=Latest%20Release)](https://github.com/iskhakovt/Butler.Bot/releases/latest)
 [![support chat](https://img.shields.io/badge/Support_Chat-Telegram-blue.svg)](https://t.me/GenericButlerBot)
-[![telegram lib](https://img.shields.io/badge/Telegram.Bot-v19.0.0-blue.svg)](https://github.com/TelegramBots/Telegram.Bot)
-[![bot api](https://img.shields.io/badge/Bot_API-6.7-blue.svg)](https://core.telegram.org/bots/api#april-21-2023)
+[![telegram lib](https://img.shields.io/badge/Telegram.Bot-v22.10.5-blue.svg)](https://github.com/TelegramBots/Telegram.Bot)
+[![bot api](https://img.shields.io/badge/Bot_API-10.5-blue.svg)](https://core.telegram.org/bots/api)
+
+> This is a maintained fork of [eseuruk/Butler.Bot](https://github.com/eseuruk/Butler.Bot), which has been inactive since March 2024. It carries the .NET 10 migration and optional AWS Secrets Manager configuration (upstream [#4](https://github.com/eseuruk/Butler.Bot/pull/4) and [#3](https://github.com/eseuruk/Butler.Bot/pull/3)), because the Lambda `dotnet8` runtime was deprecated on 2026-11-10. Releases are cut here.
 
 Welcome to **Butler.Bot**, generic bot which is built to help people joining private groups describing themselves with #whois messages.
 
@@ -32,7 +34,7 @@ Bot is not multitenant. At least for now. Each instance of the bot is configured
 Likely we know how to do it for free. Please see [detailed instructions](Docs/BotCreation.md).
 
 ## Technology
-Bot is written in C# using [.Net 8 LTS](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). Code is fully managed and use [Telegram.Bot library](https://github.com/TelegramBots/Telegram.Bot) to interact with [Telegram Bot API](https://core.telegram.org/bots/api). 
+Bot is written in C# using [.NET 10 LTS](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Code is fully managed and use [Telegram.Bot library](https://github.com/TelegramBots/Telegram.Bot) to interact with [Telegram Bot API](https://core.telegram.org/bots/api).
 
 ## Serverless
 Bot is originally designed to be serverless. It currently supports AWS and might be easy ported to any other cloud provider.
@@ -47,6 +49,9 @@ Both of them have free plan propositions and might be used for bot deployment.
 Traditional pull model is also supported and currently used in development. SQLite is a default database for local runs.
 
 ![Butler.Bot.Local](/Docs/Images/Butler.Bot.Local.png)
+
+## TODO
+- [ ] Update screenshots in `Docs/Images/` to reflect .NET 10 and current AWS console UI
 
 ## Configuration
 Configuration is file based and very simple. Please see [full description](Docs/Configuration.md).

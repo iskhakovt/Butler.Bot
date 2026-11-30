@@ -2,6 +2,11 @@ using Butler.Bot.AWS;
 
 var builder = WebApplication.CreateBuilder(args);
 
+if (builder.Configuration["AWS:SecretArn"] is { Length: > 0 } secretArn)
+{
+    await builder.Configuration.AddSecretsManagerAsync(secretArn);
+}
+
 builder.Logging.ClearProviders();
 builder.Logging.AddLambdaLogger(builder.Configuration.GetLambdaLoggerOptions());
 
@@ -13,7 +18,7 @@ builder.Services.AddDynamoUserRepository(builder.Configuration.GetSection("Dynam
 builder.Services.AddButlerBot(builder.Configuration.GetSection("Butler"));
 
 builder.Services.AddSingleton<SecretService>();
-builder.Services.AddControllers().AddNewtonsoftJson();
+builder.Services.AddControllers();
 
 builder.Services.AddSingleton<IComponentInstaller, WebhookInstaller>();
 builder.Services.AddSingleton<IComponentHealthCheck, WebhookInstaller>();

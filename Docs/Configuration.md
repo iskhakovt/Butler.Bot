@@ -18,7 +18,7 @@ Section contains parameters required for [Telegram.Bot library](https://github.c
 ```
 
 * **BotToken** (string) - Token provided by [@botfather](https://t.me/botfather) during bot registration.
-* **SecretToken** (string) - Token generated during webhook registration via [setWebhook](https://core.telegram.org/bots/api#setwebhook).
+* **SecretToken** (string) - Token generated during webhook registration via [setWebhook](https://core.telegram.org/bots/api#setwebhook). Also required, as the `X-Telegram-Bot-Api-Secret-Token` header, to call **/install**, **/uninstall** and **/health**.
 * **SecretTokenValidation** (bool) - Flag to switch on / off secret token validation during update processing.
 
 ## Butler
@@ -71,6 +71,25 @@ For the list of all messages please see:
 * UserChatMessages.cs - for user chat
 * TargetGroupMessages.cs - for target group
 * AdminGroupMessages.cs - for admin group
+
+## AWS Secrets Manager
+
+**Butler.Bot.AWS** can read part of its configuration from one AWS Secrets Manager secret at startup. Set **AWS:SecretArn** (environment variable **AWS__SecretArn**) to the secret's ARN or name. Without it, nothing is fetched.
+
+The secret holds a JSON object, read the same way as appsettings.json. Keys are either flat with `:` as the separator or nested:
+
+```json
+{
+  "TelegramApi:BotToken": "<BOT-TOKEN>",
+  "TelegramApi:SecretToken": "<SECRET-TOKEN>"
+}
+```
+
+* Keys use `:`, not `__`. Only environment variables translate `__`; a `TelegramApi__BotToken` key in the secret is ignored.
+* The secret is added after appsettings.json and environment variables, so its values win. Remove the plaintext environment variables once the secret is in place.
+* The Lambda role needs `secretsmanager:GetSecretValue` on the secret. A secret encrypted with a customer managed KMS key also needs `kms:Decrypt` on that key; the default `aws/secretsmanager` key needs nothing extra.
+* The secret is read once per cold start. After rotating the bot token, force new execution environments (for example by changing any environment variable). After rotating the secret token, also install the webhook again (POST **/install** with the new token) so Telegram sends the new one.
+* If the secret cannot be read or is not a JSON object, startup fails. A key with a wrong name is ignored without an error. **SecretToken** defaults to empty, and with no token every endpoint answers 403, Telegram's updates included.
 
 ## Environment variables
 

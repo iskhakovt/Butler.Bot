@@ -2,23 +2,23 @@
 
 public class HealthCheckReportDto
 {
-    [JsonProperty("ButlerVersion")]
+    [JsonPropertyName("ButlerVersion")]
     public Version ButlerVersion { get; set; } = new Version();
 
-    [JsonProperty("Status")]
-    [JsonConverter(typeof(StringEnumConverter))]
+    [JsonPropertyName("Status")]
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public HealthStatus Status { get; set; } = HealthStatus.Unhealthy;
 
-    [JsonProperty("Entries")]
-    public Dictionary<string, Entry> Entries { get; } = new Dictionary<string, Entry>();
+    [JsonPropertyName("Entries")]
+    public Dictionary<string, Entry> Entries { get; init; } = new Dictionary<string, Entry>();
 
     public class Entry
     {
-        [JsonProperty("Status")]
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonPropertyName("Status")]
+        [JsonConverter(typeof(JsonStringEnumConverter))]
         public HealthStatus Status { get; set; } = HealthStatus.Unhealthy;
 
-        [JsonProperty("Description")]
+        [JsonPropertyName("Description")]
         public string Description { get; set; } = string.Empty;
     }
 }
