@@ -1,5 +1,5 @@
-name: Draft Release
-run-name: Draft Release ${{ inputs.version }} 
+name: Release
+run-name: Release ${{ inputs.version }}
    
 on:
   workflow_dispatch:
@@ -37,11 +37,11 @@ jobs:
         working-directory: ./Butler.Bot.AWS
         run: dotnet lambda package bin/Package/Butler.Bot.AWS.${{ inputs.version }}.zip /p:Version=${{ inputs.version }}
 
-      - name: Create Draft Release
+      - name: Create Release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: Butler.Bot.AWS/bin/Package/Butler.Bot.AWS.${{ inputs.version }}.zip
           tag_name: v${{ inputs.version }} 
-          draft: true
+          make_latest: true
 
 
