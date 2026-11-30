@@ -78,7 +78,13 @@ Goto Lambda>Code and deploy **Butler.Bot.AWS.zip** manually
 
 ## 9. Install Bot Components
 
-Go to **/install** url and install bot componets. If you want to install them manually please see scripts in Commands folder.
+Install bot components with a POST to **/install** that carries the secret token:
+
+```
+curl -X POST -H "X-Telegram-Bot-Api-Secret-Token: <SECRET-TOKEN>" https://<function-url>/install
+```
+
+**/install** and **/uninstall** answer only POST, and only with the token, even when SecretTokenValidation is off. They change where Telegram delivers updates, and the function URL is public. If you want to install components manually please see scripts in Commands folder.
 
 ![AWS.Lambda.Install](Images/AWS.Lambda.Install.png)
 

@@ -1,4 +1,7 @@
-﻿namespace Butler.Bot.AWS;
+﻿using System.Security.Cryptography;
+using System.Text;
+
+namespace Butler.Bot.AWS;
 
 public class SecretService
 {
@@ -18,7 +21,7 @@ public class SecretService
             logger.LogInformation("Secret token validation if off");
             return true;
         }
-        else if (options.SecretToken == token)
+        else if (Matches(token))
         {
             logger.LogInformation("Secret token is valid");
             return true;
@@ -28,6 +31,27 @@ public class SecretService
             logger.LogCritical("Secret token is invalid: {token}", token);
             return false;
         }
+    }
+
+    // Install and uninstall decide where Telegram delivers updates, so they always
+    // need the secret token: also when webhook validation is off, and never when no
+    // token is configured.
+    public bool ValidateAdminToken(string? token)
+    {
+        if (Matches(token))
+        {
+            return true;
+        }
+
+        logger.LogCritical("Install request refused: secret token missing or invalid");
+        return false;
+    }
+
+    private bool Matches(string? token)
+    {
+        return !string.IsNullOrEmpty(options.SecretToken)
+            && token is not null
+            && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(options.SecretToken), Encoding.UTF8.GetBytes(token));
     }
 }
 

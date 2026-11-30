@@ -18,7 +18,7 @@ Section contains parameters required for [Telegram.Bot library](https://github.c
 ```
 
 * **BotToken** (string) - Token provided by [@botfather](https://t.me/botfather) during bot registration.
-* **SecretToken** (string) - Token generated during webhook registration via [setWebhook](https://core.telegram.org/bots/api#setwebhook).
+* **SecretToken** (string) - Token generated during webhook registration via [setWebhook](https://core.telegram.org/bots/api#setwebhook). Also required, as the `X-Telegram-Bot-Api-Secret-Token` header, to call **/install** and **/uninstall**.
 * **SecretTokenValidation** (bool) - Flag to switch on / off secret token validation during update processing.
 
 ## Butler
@@ -88,7 +88,7 @@ The secret holds a JSON object, read the same way as appsettings.json. Keys are 
 * Keys use `:`, not `__`. Only environment variables translate `__`; a `TelegramApi__BotToken` key in the secret is ignored.
 * The secret is added after appsettings.json and environment variables, so its values win. Remove the plaintext environment variables once the secret is in place.
 * The Lambda role needs `secretsmanager:GetSecretValue` on the secret. A secret encrypted with a customer managed KMS key also needs `kms:Decrypt` on that key; the default `aws/secretsmanager` key needs nothing extra.
-* The secret is read once per cold start. After rotating the bot token, force new execution environments (for example by changing any environment variable). After rotating the secret token, also install the webhook again (**/install**) so Telegram sends the new one.
+* The secret is read once per cold start. After rotating the bot token, force new execution environments (for example by changing any environment variable). After rotating the secret token, also install the webhook again (POST **/install** with the new token) so Telegram sends the new one.
 * If the secret cannot be read or is not a JSON object, startup fails, so the bot never runs on placeholder values.
 
 ## Environment variables
