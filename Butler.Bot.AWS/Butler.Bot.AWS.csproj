@@ -7,8 +7,8 @@
     <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Amazon.Lambda.AspNetCoreServer.Hosting" Version="1.10.0" />
-    <PackageReference Include="Amazon.Lambda.Logging.AspNetCore" Version="4.1.1" />
+    <PackageReference Include="Amazon.Lambda.AspNetCoreServer.Hosting" Version="2.2.1" />
+    <PackageReference Include="Amazon.Lambda.Logging.AspNetCore" Version="5.1.0" />
     <PackageReference Include="AWSSDK.SecretsManager" Version="4.1.1.2" />
   </ItemGroup>
   <ItemGroup>
