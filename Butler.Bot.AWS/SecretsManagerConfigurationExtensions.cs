@@ -6,12 +6,12 @@ namespace Butler.Bot.AWS;
 
 public static class SecretsManagerConfigurationExtensions
 {
-    // Lambda's init phase is capped at 10 seconds; keep the worst case
-    // (three attempts) inside it.
+    // Lambda's init phase is capped at 10 seconds, .NET start-up included.
+    // Two 3 s attempts plus the retry backoff stay inside it.
     private static readonly AmazonSecretsManagerConfig ClientConfig = new()
     {
         Timeout = TimeSpan.FromSeconds(3),
-        MaxErrorRetry = 2,
+        MaxErrorRetry = 1,
     };
 
     // Loads a Secrets Manager secret holding a JSON object as a configuration

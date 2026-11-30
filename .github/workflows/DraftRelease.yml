@@ -38,7 +38,7 @@ jobs:
         run: dotnet lambda package bin/Package/Butler.Bot.AWS.${{ inputs.version }}.zip /p:Version=${{ inputs.version }}
 
       - name: Create Draft Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: Butler.Bot.AWS/bin/Package/Butler.Bot.AWS.${{ inputs.version }}.zip
           tag_name: v${{ inputs.version }} 

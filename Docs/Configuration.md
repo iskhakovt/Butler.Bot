@@ -89,7 +89,7 @@ The secret holds a JSON object, read the same way as appsettings.json. Keys are 
 * The secret is added after appsettings.json and environment variables, so its values win. Remove the plaintext environment variables once the secret is in place.
 * The Lambda role needs `secretsmanager:GetSecretValue` on the secret. A secret encrypted with a customer managed KMS key also needs `kms:Decrypt` on that key; the default `aws/secretsmanager` key needs nothing extra.
 * The secret is read once per cold start. After rotating the bot token, force new execution environments (for example by changing any environment variable). After rotating the secret token, also install the webhook again (POST **/install** with the new token) so Telegram sends the new one.
-* If the secret cannot be read or is not a JSON object, startup fails, so the bot never runs on placeholder values.
+* If the secret cannot be read or is not a JSON object, startup fails. A key with a wrong name is ignored without an error. **SecretToken** defaults to empty, and with no token every endpoint answers 403, Telegram's updates included.
 
 ## Environment variables
 

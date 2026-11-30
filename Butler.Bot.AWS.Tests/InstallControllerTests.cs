@@ -138,6 +138,17 @@ public class InstallControllerTests : IClassFixture<ButlerApplicationFactory>
         result.StatusCode.Should().Be(HttpStatusCode.Forbidden);
     }
 
+    // The shipped default must not be a token anyone can send: appsettings.json is public.
+    [Fact]
+    public void DefaultConfiguration_HasNoSecretToken()
+    {
+        var configuration = new ConfigurationBuilder()
+            .AddJsonFile(Path.Combine(AppContext.BaseDirectory, "appsettings.json"))
+            .Build();
+
+        configuration["TelegramApi:SecretToken"].Should().BeEmpty();
+    }
+
     private HttpClient CreateAdminClient()
     {
         var client = factory.CreateClient();

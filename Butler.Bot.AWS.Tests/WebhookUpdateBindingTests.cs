@@ -64,7 +64,13 @@ public class WebhookUpdateBindingTests : IClassFixture<ButlerApplicationFactory>
                   "message_id": 55,
                   "date": 1764500000,
                   "chat": { "id": -1009876543210, "title": "Admins", "type": "supergroup" },
-                  "text": "#whois"
+                  "text": "\u200b#whois",
+                  "entities": [
+                    { "type": "text_link", "offset": 0, "length": 1, "url": "tg://btn/eyJ2IjoxLCJ1aWQiOjQyfQ==" }
+                  ],
+                  "reply_markup": {
+                    "inline_keyboard": [[ { "text": "Delete", "callback_data": "postjoin-delete" } ]]
+                  }
                 }
               }
             }
@@ -76,6 +82,11 @@ public class WebhookUpdateBindingTests : IClassFixture<ButlerApplicationFactory>
         update.CallbackQuery.Message.Should().BeOfType<Message>();
         update.CallbackQuery.Message!.Id.Should().Be(55);
         update.CallbackQuery.Message.Chat.Id.Should().Be(-1009876543210);
+        var entity = update.CallbackQuery.Message.Entities.Should().ContainSingle().Subject;
+        entity.Type.Should().Be(MessageEntityType.TextLink);
+        entity.Url.Should().Be("tg://btn/eyJ2IjoxLCJ1aWQiOjQyfQ==");
+        update.CallbackQuery.Message.ReplyMarkup!.InlineKeyboard.Should().ContainSingle()
+            .Which.Should().ContainSingle().Which.CallbackData.Should().Be("postjoin-delete");
     }
 
     [Fact]
