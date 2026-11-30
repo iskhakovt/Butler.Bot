@@ -47,7 +47,7 @@ Remember secret. It will be required for bot configuration.
 
 ## 8. Download or build lambda deployment package
 
-Goto GitHub and download [latest release binaries](https://github.com/eseuruk/Butler.Bot/releases) for Butler.Bot.AWS. Or build them from the sources. 
+Goto GitHub and download [latest release binaries](https://github.com/iskhakovt/Butler.Bot/releases) for Butler.Bot.AWS. Or build them from the sources. 
 
 ## 9. Deploy bot backend to AWS
 

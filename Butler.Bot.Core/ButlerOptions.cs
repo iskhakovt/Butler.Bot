@@ -20,7 +20,7 @@ public class ButlerOptions
 
     public WhoisReviewMode WhoisReviewMode { get; set; } = WhoisReviewMode.None;
 
-    public string SiteUrl { get; set; } = "https://github.com/eseuruk/Butler.Bot";
+    public string SiteUrl { get; set; } = "https://github.com/iskhakovt/Butler.Bot";
 
     public AdminGroupOptions AdminGroupOptions { get; set; } = new AdminGroupOptions();
 
