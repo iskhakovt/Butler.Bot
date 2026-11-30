@@ -24,7 +24,7 @@ public class UserChatMenuInstaller : IComponentInstaller, IComponentHealthCheck
     {
         try
         {
-            var currentCommands = await apiClient.GetMyCommandsAsync(
+            var currentCommands = await apiClient.GetMyCommands(
                 scope: BotCommandScope.AllPrivateChats(),
                 cancellationToken: cancellationToken);
 
@@ -53,7 +53,7 @@ public class UserChatMenuInstaller : IComponentInstaller, IComponentHealthCheck
     {
         try
         {
-            await apiClient.SetMyCommandsAsync(
+            await apiClient.SetMyCommands(
                 commands: commands,
                 scope: BotCommandScope.AllPrivateChats(),
                 cancellationToken: cancellationToken);
@@ -74,7 +74,7 @@ public class UserChatMenuInstaller : IComponentInstaller, IComponentHealthCheck
     {
         try
         {
-            await apiClient.DeleteMyCommandsAsync(
+            await apiClient.DeleteMyCommands(
                 scope: BotCommandScope.AllPrivateChats(),
                 cancellationToken: cancellationToken);
 

@@ -4,9 +4,9 @@ public class PreJoinInlineState
 {
     public const int CurrentVersion = 1;
 
-    [JsonProperty("v")]
+    [JsonPropertyName("v")]
     public int Version { get; set; } = CurrentVersion;
 
-    [JsonProperty("uid")]
+    [JsonPropertyName("uid")]
     public long UserId { get; set; }
 }

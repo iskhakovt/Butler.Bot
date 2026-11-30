@@ -67,7 +67,7 @@ public class PollingHostedService : BackgroundService
             ThrowPendingUpdates = true,
         };
 
-        var me = await botClient.GetMeAsync(stoppingToken);
+        var me = await botClient.GetMe(stoppingToken);
 
         logger.LogInformation("Start receiving updates for {BotName}", me.Username );
 

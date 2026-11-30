@@ -60,7 +60,7 @@ public class ChatMemberAddedHandler : IUpdateHandler
             {
                 var whoisMessage = await targetGroupBot.SayHelloToNewMemberAsync(newMember, request.Whois, cancellationToken);
 
-                var updatedRequst = request with { WhoisMessageId = whoisMessage.MessageId };
+                var updatedRequst = request with { WhoisMessageId = whoisMessage.Id };
                 await userRepository.UpdateJoinRequestAsync(updatedRequst, cancellationToken);
 
                 if (request.IsUserChatIdSaved)
@@ -70,7 +70,7 @@ public class ChatMemberAddedHandler : IUpdateHandler
 
                 if (options.WhoisReviewMode == WhoisReviewMode.PostJoin)
                 {
-                    await adminGroupBot.ReportUserAddedAsync(newMember, whoisMessage.MessageId, request.Whois, cancellationToken);
+                    await adminGroupBot.ReportUserAddedAsync(newMember, whoisMessage.Id, request.Whois, cancellationToken);
                 }
             }
         }

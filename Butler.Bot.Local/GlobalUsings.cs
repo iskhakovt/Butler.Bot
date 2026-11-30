@@ -4,9 +4,9 @@ global using Microsoft.Extensions.Options;
 global using Microsoft.Extensions.Configuration;
 global using Microsoft.Extensions.DependencyInjection;
 
-// Newtonsoft.Json
-global using Newtonsoft.Json;
-global using Newtonsoft.Json.Converters;
+// System.Text.Json
+global using System.Text.Json;
+global using System.Text.Json.Serialization;
 
 // Telegram.Bot
 global using Telegram.Bot;

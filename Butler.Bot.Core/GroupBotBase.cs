@@ -25,7 +25,7 @@ public abstract class GroupBotBase
         try
         {
             // Answer callback with no data to stop pending status on client side
-            await ApiClient.AnswerCallbackQueryAsync(callbackQueryId, cancellationToken: cancellationToken);
+            await ApiClient.AnswerCallbackQuery(callbackQueryId, cancellationToken: cancellationToken);
         }
         catch (ApiRequestException ex)
         {

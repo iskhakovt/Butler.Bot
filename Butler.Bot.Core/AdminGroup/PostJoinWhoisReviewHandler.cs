@@ -28,27 +28,27 @@ public class PostJoinWhoisReviewHandler : IUpdateHandler
     public async Task<bool> TryHandleUpdateAsync(Update update, CancellationToken cancellationToken)
     {
         // Only handle callback queries from live messages
-        if (update.CallbackQuery == null || update.CallbackQuery.Message == null) return false;
+        if (update.CallbackQuery?.Message is not Message message) return false;
 
         // Only handle requests from admin group
-        if (update.CallbackQuery.Message.Chat.Id != options.AdminGroupId) return false;
+        if (message.Chat.Id != options.AdminGroupId) return false;
 
         // Only postjoin review requests
-        if (update.CallbackQuery.Data == null || !update.CallbackQuery.Data.StartsWith("postjoin-")) return false;
+        if (update.CallbackQuery.Data is not { } data || !data.StartsWith("postjoin-")) return false;
 
         await adminGroupBot.StopQuerySpinnerAsync(update.CallbackQuery.Id, cancellationToken);
-        var inlineState = inlineStateManager.GetStateFromMessage<PostJoinInlineState>(update.CallbackQuery.Message);
+        var inlineState = inlineStateManager.GetStateFromMessage<PostJoinInlineState>(message);
 
-        switch (update.CallbackQuery.Data)
+        switch (data)
         {
         case "postjoin-delete":
-            await DoHandlePostJoinDeleteAsync(update.CallbackQuery.From, inlineState, update.CallbackQuery.Message.MessageId, cancellationToken);
+            await DoHandlePostJoinDeleteAsync(update.CallbackQuery.From, inlineState, message.Id, cancellationToken);
             return true;
         case "postjoin-delete-confirm":
-            await DoHandlePostJoinDeleteConfirmedAsync(update.CallbackQuery.From, inlineState, update.CallbackQuery.Message.MessageId, cancellationToken);
+            await DoHandlePostJoinDeleteConfirmedAsync(update.CallbackQuery.From, inlineState, message.Id, cancellationToken);
             return true;
         case "postjoin-delete-cancel":
-            await DoHandlePostJoinDeleteCanceledAsync(update.CallbackQuery.From, inlineState, update.CallbackQuery.Message.MessageId, cancellationToken);
+            await DoHandlePostJoinDeleteCanceledAsync(update.CallbackQuery.From, inlineState, message.Id, cancellationToken);
             return true;
         case "postjoin-deleted":
             return true;
@@ -106,7 +106,7 @@ public class PostJoinWhoisReviewHandler : IUpdateHandler
     private async Task<(JoinRequest?, User?)> DecideWhatToDeleteAsync(PostJoinInlineState inlineState, CancellationToken cancellationToken)
     {
         var joinRequest = await userRepository.FindJoinRequestAsync(inlineState.UserId, cancellationToken);
-        var chatMember = await targetGroupBot.GetChatMemberAsync(inlineState.UserId, cancellationToken);
+        var chatMember = await targetGroupBot.GetChatMember(inlineState.UserId, cancellationToken);
 
         string caseDescription, decision;
 

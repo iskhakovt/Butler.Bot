@@ -7,9 +7,9 @@ global using Microsoft.Extensions.DependencyInjection;
 // AspNetCore
 global using Microsoft.AspNetCore.Mvc;
 
-// Newtonsoft.Json
-global using Newtonsoft.Json;
-global using Newtonsoft.Json.Converters;
+// System.Text.Json
+global using System.Text.Json;
+global using System.Text.Json.Serialization;
 
 // Telegram.Bot
 global using Telegram.Bot;

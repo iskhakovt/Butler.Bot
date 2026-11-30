@@ -12,9 +12,9 @@ global using Microsoft.AspNetCore.Mvc.Testing;
 global using Xunit;
 global using FluentAssertions;
 
-// Newtonsoft.Json
-global using Newtonsoft.Json;
-global using Newtonsoft.Json.Converters;
+// System.Text.Json
+global using System.Text.Json;
+global using System.Text.Json.Serialization;
 
 // Telegram.Bot
 global using Telegram.Bot;

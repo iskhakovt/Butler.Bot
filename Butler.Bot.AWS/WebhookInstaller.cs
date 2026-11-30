@@ -19,7 +19,7 @@ public class WebhookInstaller : IComponentInstaller, IComponentHealthCheck
     {
         try
         {
-            var info = await apiClient.GetWebhookInfoAsync(cancellationToken: cancellationToken);
+            var info = await apiClient.GetWebhookInfo(cancellationToken: cancellationToken);
 
             var expectedUrl = ConstractWebhookUrl(context);
             if (string.IsNullOrEmpty(info.Url))
@@ -52,7 +52,7 @@ public class WebhookInstaller : IComponentInstaller, IComponentHealthCheck
 
         try
         {
-            await apiClient.SetWebhookAsync(
+            await apiClient.SetWebhook(
                 url: url,
                 secretToken: secretTocken,
                 cancellationToken: cancellationToken);
@@ -70,7 +70,7 @@ public class WebhookInstaller : IComponentInstaller, IComponentHealthCheck
     {
         try
         {
-            await apiClient.DeleteWebhookAsync(
+            await apiClient.DeleteWebhook(
                 dropPendingUpdates: true,
                 cancellationToken: cancellationToken);
 
