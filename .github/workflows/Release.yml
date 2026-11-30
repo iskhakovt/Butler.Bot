@@ -41,7 +41,8 @@ jobs:
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: Butler.Bot.AWS/bin/Package/Butler.Bot.AWS.${{ inputs.version }}.zip
-          tag_name: v${{ inputs.version }} 
+          tag_name: v${{ inputs.version }}
+          target_commitish: ${{ github.sha }}
           make_latest: true
 
 
