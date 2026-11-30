@@ -2,6 +2,11 @@ using Butler.Bot.AWS;
 
 var builder = WebApplication.CreateBuilder(args);
 
+if (builder.Configuration["AWS:SecretArn"] is { Length: > 0 } secretArn)
+{
+    await builder.Configuration.AddSecretsManagerAsync(secretArn);
+}
+
 builder.Logging.ClearProviders();
 builder.Logging.AddLambdaLogger(builder.Configuration.GetLambdaLoggerOptions());
 
