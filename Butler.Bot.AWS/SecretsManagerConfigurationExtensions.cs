@@ -1,20 +1,40 @@
+using System.Text;
 using Amazon.SecretsManager;
 using Amazon.SecretsManager.Model;
-using System.Text.Json;
 
 namespace Butler.Bot.AWS;
 
 public static class SecretsManagerConfigurationExtensions
 {
-    public static async Task AddSecretsManagerAsync(this IConfigurationBuilder builder, string secretArn)
+    // Lambda's init phase is capped at 10 seconds; keep the worst case
+    // (three attempts) inside it.
+    private static readonly AmazonSecretsManagerConfig ClientConfig = new()
     {
-        using var client = new AmazonSecretsManagerClient();
+        Timeout = TimeSpan.FromSeconds(3),
+        MaxErrorRetry = 2,
+    };
 
-        var response = await client.GetSecretValueAsync(new GetSecretValueRequest { SecretId = secretArn });
+    // Loads a Secrets Manager secret holding a JSON object as a configuration
+    // source. Keys use ':' as the section separator ("TelegramApi:BotToken")
+    // or nest as objects; values may be strings, numbers or booleans. The
+    // source is added last, so its values override appsettings.json and
+    // environment variables.
+    public static async Task AddSecretsManagerAsync(this IConfigurationBuilder builder, string secretId)
+    {
+        using var client = new AmazonSecretsManagerClient(ClientConfig);
 
-        var secrets = JsonSerializer.Deserialize<Dictionary<string, string>>(response.SecretString!)
-            ?? throw new InvalidOperationException($"Failed to deserialize secret {secretArn}");
+        var response = await client.GetSecretValueAsync(new GetSecretValueRequest { SecretId = secretId });
 
-        builder.AddInMemoryCollection(secrets!);
+        builder.AddSecretJson(secretId, response.SecretString);
+    }
+
+    public static IConfigurationBuilder AddSecretJson(this IConfigurationBuilder builder, string secretId, string? secretString)
+    {
+        if (secretString is not { Length: > 0 })
+        {
+            throw new InvalidOperationException($"Secret {secretId} has no SecretString; it must hold a JSON object.");
+        }
+
+        return builder.AddJsonStream(new MemoryStream(Encoding.UTF8.GetBytes(secretString)));
     }
 }
